@@ -1,0 +1,54 @@
+<div id="app">
+<canvas id="scene" aria-label="Трёхмерная трасса под луной"></canvas>
+<div class="vignette"></div>
+<header>
+<div class="brand">
+<svg class="logo" viewBox="0 0 89 86" aria-hidden="true">
+<defs><linearGradient id="sun" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#fff68a"/><stop offset=".48" stop-color="#ff9952"/><stop offset="1" stop-color="#ff277d"/></linearGradient>
+<clipPath id="disk"><circle cx="42" cy="43" r="40"/></clipPath></defs>
+<path clip-path="url(#disk)" d="M0 0H85V36H0ZM0 38H85V45H0ZM0 48H85V54H0ZM0 57H85V62H0ZM0 66H85V71H0ZM0 75H85V80H0Z" fill="url(#sun)" stroke="none"/>
+<g fill="#19132e" stroke="none"><path d="M19 84Q39 63 42 27Q45 57 29 85ZM42 28Q45 1 74 9Q56 10 42 28ZM43 27Q65 7 82 32Q63 23 43 27ZM43 27Q66 23 66 51Q55 33 43 27ZM42 27Q30 1 11 18Q28 14 42 27ZM42 27Q13 11 3 39Q22 25 42 27ZM42 27Q21 23 19 51Q24 38 42 27ZM41 26Q25 37 33 50Q34 34 41 26Z"/></g></svg>
+<div><div class="wordmark">SUNSET <b>RUSH</b></div><div class="tag">ГОНКИ ИЗ РИСУНКОВ</div></div></div>
+<nav>
+<button class="chip" id="help" aria-label="Как играть"><svg><use href="#i-help"/></svg><span>Как играть</span></button>
+<button class="chip" id="camera" aria-label="Сменить камеру" title="Сменить камеру (C)" hidden><svg><use href="#i-cam"/></svg><span>Кино</span></button>
+<button class="chip" id="sound" aria-label="Выключить звук" title="Выключить звук (M)"><svg><use href="#i-volume"/></svg></button>
+<button class="chip" id="full" aria-label="На весь экран" title="На весь экран (F)"><svg><use href="#i-expand"/></svg></button>
+<button class="chip" id="pause" aria-label="Пауза" title="Пауза (пробел)" hidden><svg><use href="#i-pause"/></svg></button>
+<button class="chip" id="exit" aria-label="В гараж" title="В гараж (Esc)" hidden><svg><use href="#i-home"/></svg></button>
+</nav>
+</header>
+<main id="garage">
+<section class="slot red" id="slot0"></section>
+<div id="launch">
+<div id="course"><span></span> ЛУННАЯ ТРАССА <b>•</b> <strong id="distance"></strong> <span></span></div>
+<button class="go" id="start" disabled><svg><use href="#i-flag"/></svg><span id="go-label">Старт</span></button>
+<button id="explain" class="link">Как рисунок влияет на заезд?</button>
+</div>
+<section class="slot blue" id="slot1"></section>
+</main>
+<input type="file" id="file" accept="image/*" hidden>
+<input type="file" id="snapshot" accept="image/*" capture="environment" hidden>
+<section id="stage" aria-label="Гонка" hidden>
+<div id="hud">
+<div id="timer">00:00.00</div>
+<div class="trackbar"><div id="rail"><i class="red"></i><i class="blue"></i></div><svg><use href="#i-flag"/></svg></div>
+<div id="section"></div><div id="gap"></div></div>
+<div id="live0" class="live red"></div><div id="live1" class="live blue"></div>
+<div id="count"></div><div id="announcement" aria-live="polite"></div>
+</section>
+<section id="results" hidden>
+<div class="trophy"><div id="winnerCap"></div><h1 id="winner"></h1><div id="margin"></div></div>
+<div class="scores"><div id="places"></div>
+<div id="deltas" hidden></div>
+<div class="row"><button id="rematch" class="go"><svg><use href="#i-restart"/></svg>Реванш</button>
+<button id="againSlow" class="secondary">Момент ×0,35</button>
+<button id="again" class="secondary">Весь повтор</button>
+<button id="back" class="secondary">В гараж</button></div></div>
+</section>
+<div id="load"><div class="meter"></div><b>Готовим трассу</b></div>
+<dialog id="modal"><button class="chip close" aria-label="Закрыть"><svg><use href="#i-close"/></svg></button><div id="content"></div></dialog>
+<div id="toast" role="status" hidden></div></div>
+<script>/*GAME*/</script>
+<!-- CREDITS -->
+</body></html>
